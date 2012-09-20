@@ -18,8 +18,7 @@ install.packages("planar", dependencies = TRUE)
 ```
 required <- c("Rcpp", # R/C++ interface
               "RcppArmadillo", # Rcpp interface with the Armadillo linear algebra C++ library
-              "statmod", # provides Gauss-Legendre quadrature points for orientation-averaging
-              "randtoolbox", # helping functions for Quasi-Monte Carlo integration
+              "statmod", # provides Gauss-Legendre quadrature points for integration
               "reshape2", # data reshaping
               "cubature"
               )
