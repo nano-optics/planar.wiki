@@ -55,7 +55,7 @@ ggplot(m) + geom_vline(aes(xintercept = x), data = data.frame(x = tir), linetype
         round(tir, 1)))) + theme_bw()
 ```
 
-![plot of chunk unnamed-chunk-4](figure/unnamed-chunk-4.png) 
+![plot of chunk reflectivity](kretschmann/reflectivity.png) 
 
 
 #### Position of the reflectivity minimum
