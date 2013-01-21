@@ -67,29 +67,31 @@ We now look at the effect of changing the refractive index of the surrounding me
 
 ```r
 
-simulation <- function(n = 1) {
-    results <- recursive_fresnelcpp(epsilon = list(1.5^2, gold$epsilon, n^2), 
-        lambda = gold$wavelength, thickness = c(0, 50, 0), theta = seq(0, pi/2, 
-            length = 2000), polarisation = "p")
+simulation <- function(thickness = 50) {
+    results <- recursive_fresnelcpp(epsilon = list(1.5^2, gold$epsilon, 1^2), 
+        lambda = gold$wavelength, thickness = c(0, thickness, 0), theta = seq(0, 
+            pi/2, length = 2000), polarisation = "p")
     data.frame(results[c("theta", "R")])
     
 }
 
 ## loop over parameters
-parameters <- function(res = 10) data.frame(n = seq(1, 1.5, length = res))
+parameters <- function(res = 10) data.frame(thickness = seq(0, 100, length = res))
 
 d1 <- mdply(parameters(10), simulation)
 d2 <- mdply(parameters(300), simulation)
 
-p1 <- ggplot(d1) + geom_line(aes(theta * 180/pi, R, colour = n, group = n)) + 
+
+p1 <- ggplot(d1) + geom_line(aes(theta * 180/pi, R, colour = thickness, group = thickness)) + 
     scale_y_continuous("Reflectivity", expand = c(0, 0), limits = c(0, 1)) + 
     scale_x_continuous("Internal angle /degrees", expand = c(0, 0), breaks = seq(0, 
         90, by = 15)) + guides(colour = guide_legend())
 
 ## colour map
-p2 <- ggplot(d2) + geom_raster(aes(theta * 180/pi, n, fill = R)) + scale_y_continuous("n", 
-    expand = c(0, 0)) + scale_x_continuous("Internal angle /degrees", expand = c(0, 
-    0), breaks = seq(0, 90, by = 15))
+p2 <- ggplot(subset(d2, theta < 70 * pi/180)) + geom_raster(aes(theta * 180/pi, 
+    thickness, fill = R)) + scale_y_continuous("thickness", expand = c(0, 0)) + 
+    scale_x_continuous("Internal angle /degrees", expand = c(0, 0), breaks = seq(0, 
+        90, by = 15))
 
 grid.arrange(p1, p2, nrow = 1)
 ```
@@ -99,10 +101,12 @@ grid.arrange(p1, p2, nrow = 1)
 
 
 
-
-
-
 ```r
-ddply(m, .(variable), summarize, spp = theta[which.min(value)] * 180/pi)
+minimum <- ddply(d2, .(thickness), summarize, angle = theta[which.min(R)] * 
+    180/pi, min = min(R))
+ggplot(melt(minimum, id = "thickness")) + facet_grid(variable ~ ., scales = "free") + 
+    geom_line(aes(thickness, value))
 ```
+
+![plot of chunk variation](kretschmann/variation.png) 
 
