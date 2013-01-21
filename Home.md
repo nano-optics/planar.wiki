@@ -5,3 +5,9 @@ This wiki provides information to start using the package.
 [to get started](wiki/Installation)
 
 [various utility functions](wiki/functions)
+
+### Demos
+
+[Reflectivity against angle in the Kretschmann configuration](wiki/kretschmann_reflectivity)
+
+[Sensing in the Kretschmann configuration](wiki/kretschmann_sensing)
