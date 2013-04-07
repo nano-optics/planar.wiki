@@ -11,3 +11,5 @@ This wiki provides information to start using the package.
 [Reflectivity against angle in the Kretschmann configuration](wiki/kretschmann_reflectivity)
 
 [Sensing in the Kretschmann configuration](wiki/kretschmann_sensing)
+
+[Near-field from TIR of gaussian beam](wiki/gaussian_beam) (work in progress)
