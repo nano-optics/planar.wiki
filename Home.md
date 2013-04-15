@@ -8,8 +8,14 @@ This wiki provides information to start using the package.
 
 ### Demos
 
+[Stop-band of a multilayer stack](wiki/bragg_stack)
+
+[Internal field in a multilayer stack](wiki/field_multilayer)
+
 [Reflectivity against angle in the Kretschmann configuration](wiki/kretschmann_reflectivity)
 
 [Sensing in the Kretschmann configuration](wiki/kretschmann_sensing)
+
+[Dipole radiation pattern near a planar interface](wiki/LFIEF_patterns)
 
 [Near-field from TIR of gaussian beam](wiki/gaussian_beam) (work in progress)
