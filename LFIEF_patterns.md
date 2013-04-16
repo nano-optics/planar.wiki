@@ -23,28 +23,50 @@ We first confirm that the dipolar emission in a vacuum follows the expected `sin
 ## from left to right
 ## incident air | air
 
-back <- list(lambda=632.8,
+stack <- list(lambda=632.8,
              theta = seq(0, 180, length=100)* pi/180, 
              epsilon = list(1.0^2, 1.0^2),
              thickness = c(0, 0),
              d = 1,
              polarisation = 'p')
-
-front <- invert_stack(back)
-
 ## simulation
-M.front <- do.call(multilayer, front)
-M.back <- do.call(multilayer, back)
+M <- do.call(multilayer, stack)
+str(M)
+```
 
-theta <- c(back$theta , 2*pi-rev(back$theta) ) * 180 / pi
-## look at field in first and last media
-last <- length(M.back$Mr.par)
-intensity.par = c(M.front$Ml.par[[1]] , M.back$Mr.par[[last]])
-intensity.perp = c(M.front$Ml.perp[[1]] , M.back$Mr.perp[[last]])
+```
+## List of 12
+##  $ k0          : num 0.00993
+##  $ q           : num [1:100] 0 0.0317 0.0634 0.0951 0.1266 ...
+##  $ reflection  : cplx [1:100] 0+0i 0+0i 0+0i ...
+##  $ transmission: cplx [1:100] 1+0i 1+0i 1+0i ...
+##  $ R           : num [1:100] 0 0 0 0 0 0 0 0 0 0 ...
+##  $ T           : num [1:100] 1 1 1 1 1 1 1 1 1 1 ...
+##  $ dist        :List of 2
+##   ..$ : num -1
+##   ..$ : num 1
+##  $ fields      :List of 4
+##   ..$ Eix.E1 : cplx [1, 1:100, 1:2] 1+0i 0.999+0i 0.998+0i ...
+##   ..$ Epix.E1: cplx [1, 1:100, 1:2] 0+0i 0+0i 0+0i ...
+##   ..$ Eiz.E1 : cplx [1, 1:100, 1:2] 0+0i -0.0317+0i -0.0634+0i ...
+##   ..$ Epiz.E1: cplx [1, 1:100, 1:2] 0+0i 0+0i 0+0i ...
+##  $ Ml.perp     :List of 1
+##   ..$ : num [1:100] 0 0.00101 0.00402 0.00904 0.01603 ...
+##  $ Ml.par      :List of 1
+##   ..$ : num [1:100] 1 0.999 0.996 0.991 0.984 ...
+##  $ Mr.perp     :List of 1
+##   ..$ : num [1:100] 0 0.00101 0.00402 0.00904 0.01603 ...
+##  $ Mr.par      :List of 1
+##   ..$ : num [1:100] 1 0.999 0.996 0.991 0.984 ...
+```
 
-combined <- data.frame(theta=theta, parallel=intensity.par,
-                       perpendicular=intensity.perp,
-                       side = gl(2, length(M.front$q)))
+```r
+
+combined <- data.frame(theta = c(stack$theta, stack$theta + pi) * 180/pi,
+                      parallel = c(M$Mr.par[[1]], M$Mr.par[[1]]),
+                      perpendicular = c(M$Mr.perp[[1]], M$Mr.perp[[1]]),
+                      side = gl(2, length(stack$theta),
+                                labels=c("front", "back")))
 
 ## basic plot
 qplot(theta, perpendicular, colour=side, data=combined, geom="line")
@@ -52,17 +74,16 @@ qplot(theta, perpendicular, colour=side, data=combined, geom="line")
 ## polar plot with two variables
 m <- melt(combined, id=c("theta", "side"))
 
-mylabels <- c(-90,-45,0,45,90, 45,0,-45)
-
 ggplot(m, aes(theta, value)) +
-  geom_polygon(aes(fill=variable,colour=variable), alpha=0.5)  +
-  scale_x_continuous(breaks = seq(0, 360-45, by = 45), labels=mylabels,
+  geom_polygon(aes(fill=variable, colour=variable), alpha=0.5)  +
+  scale_x_continuous(breaks = seq(0, 360, by = 45),
                      limits = c(0, 360), expand = c(0, 0)) +
-  coord_polar(start=0) +
+  coord_polar(start=-pi/2) +
   scale_fill_brewer(palette = "Pastel1") +
   scale_colour_brewer(palette = "Set1") +
-  labs(x = "angle / degrees", y = "LFIEF", fill = "side",linetype="Orientation") +
-  guides(fill="none",colour="none")
+  labs(x = "angle / degrees", y = "LFIEF", 
+       fill = "Orientation") +
+  guides(fill="none", colour="none")
 ```
 
 ![plot of chunk dummy](lfiefpattern/dummy1.png) ![plot of chunk dummy](lfiefpattern/dummy2.png) 
@@ -99,7 +120,8 @@ intensity.perp = c(M.front$Ml.perp[[1]] , M.back$Mr.perp[[last]])
 
 combined <- data.frame(theta=theta, parallel=intensity.par,
                        perpendicular=intensity.perp,
-                       side = gl(2, length(M.front$q)))
+                       side = gl(2, length(back$theta),
+                                labels=c("front", "back")))
 
 ## polar plot with two variables
 m <- melt(combined, id=c("theta", "side"))
