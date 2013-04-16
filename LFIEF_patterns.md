@@ -21,7 +21,7 @@ We first confirm that the dipolar emission in a vacuum follows the expected `sin
 ## parallel and perpendicular orientations, p- polarisation
 
 ## from left to right
-## incident air | air
+## incidence air | air
 
 stack <- list(lambda=632.8,
              theta = seq(0, 180, length=100)* pi/180, 
@@ -29,7 +29,7 @@ stack <- list(lambda=632.8,
              thickness = c(0, 0),
              d = 1,
              polarisation = 'p')
-## simulation
+## simulation (side of incidence is irrelevant)
 M <- do.call(multilayer, stack)
 str(M)
 ```
@@ -62,9 +62,10 @@ str(M)
 
 ```r
 
+# combine results of front vs back illumination simulations (identical here)
 combined <- data.frame(theta = c(stack$theta, stack$theta + pi) * 180/pi,
-                      parallel = c(M$Mr.par[[1]], M$Mr.par[[1]]),
-                      perpendicular = c(M$Mr.perp[[1]], M$Mr.perp[[1]]),
+                      parallel = c(M$Mr.par[[1]], M$Ml.par[[1]]),
+                      perpendicular = c(M$Mr.perp[[1]], M$Ml.perp[[1]]),
                       side = gl(2, length(stack$theta),
                                 labels=c("front", "back")))
 
@@ -96,7 +97,7 @@ In the Kretschmann configuration, molecules situated on the air side will radiat
 
 ```r
 ## from left to right
-## incident air | metal | glass
+## incidence air | metal | glass
 
 back <- list(lambda=632.8,
              theta = seq(-90, 90, length=1e4)[-c(1, 1e4)] * pi/180, 
@@ -105,15 +106,17 @@ back <- list(lambda=632.8,
              d = 1,
              polarisation = 'p')
 
-
+## incidence glass | metal | air
 front <- invert_stack(back)
 
 ## simulation
 M.front <- do.call(multilayer, front)
 M.back <- do.call(multilayer, back)
 
-theta <- c(back$theta + pi/2, back$theta + 3*pi/2) * 180 / pi
-## look at field in first and last media
+# redefine angles to span 0 - 360 degrees
+theta <- c(front$theta + pi/2, back$theta + 3*pi/2) * 180 / pi
+
+## look at field in first and last media, respectively
 last <- length(M.back$Mr.par)
 intensity.par = c(M.front$Ml.par[[1]] , M.back$Mr.par[[last]])
 intensity.perp = c(M.front$Ml.perp[[1]] , M.back$Mr.perp[[last]])
@@ -126,13 +129,16 @@ combined <- data.frame(theta=theta, parallel=intensity.par,
 ## polar plot with two variables
 m <- melt(combined, id=c("theta", "side"))
 
-mylabels <- c(-90,-45,0,45,90, 45,0,-45)
+# custom labels for polar plot
+mylabels <- c(-90,-45,0,45,90, 45,0,-45) 
 
-ggplot(m, aes(theta, value, group=interaction(side,variable))) +
+ggplot(m, aes(theta, value)) +
   facet_wrap(~variable, ncol=2) +
-  annotate("rect", xmin=180,xmax=360,ymin=1e-2,ymax=100,fill="grey95",alpha=0.5) +
-  annotate("rect", xmin=0,xmax=360,ymin=1e-2,ymax=1,fill=NA,colour="grey50",lty="dashed") +
-  geom_polygon(aes(fill=side), alpha=0.5,colour=NA)  +
+  annotate("rect", xmin=180, xmax=360, ymin=1e-2, ymax=100,
+           fill="grey95", alpha=0.5) +
+  annotate("rect", xmin=0, xmax=360, ymin=1e-2, ymax=1,
+           fill=NA, colour="grey50", lty="dashed") +
+  geom_polygon(aes(fill=side), alpha=0.5, colour=NA)  +
   geom_line(aes(colour=side), alpha=0.5)  +
   scale_x_continuous(breaks = seq(0, 360-45, by = 45), labels=mylabels,
                      limits = c(0, 360), expand = c(0, 0)) +
