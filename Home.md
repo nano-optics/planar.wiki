@@ -17,6 +17,12 @@ This wiki provides information to start using the package.
 
 [Sensing in the Kretschmann configuration](wiki/kretschmann_sensing)
 
+[Dispersion map of SPPs](wiki/SPP_dispersion)
+
 [Dipole radiation pattern near a planar interface](wiki/LFIEF_patterns)
 
 [Near-field from TIR of gaussian beam](wiki/gaussian_beam) (work in progress)
+
+[Decay rates of a dipole near a metal](wiki/decay_rates)
+
+
