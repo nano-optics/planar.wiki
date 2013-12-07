@@ -1,3 +1,6 @@
+## Dipole radiation patterns
+_baptiste Auguié -- 05 December, 2013_
+
 Applying optical reciprocity to the problem of dipolar emission near a planar interface, we can obtain the radiation pattern (intensity vs angle) by modelling the near-field at the dipole location for plane-wave illumination at a range of incident angles.
 
 
@@ -23,8 +26,8 @@ We first confirm that the dipolar emission in a vacuum follows the expected `sin
 ## from left to right
 ## incidence air | air
 
-stack <- list(lambda=632.8,
-             theta = seq(0, 180, length=100)* pi/180, 
+stack <- list(wavelength=632.8,
+             angle = seq(0, pi, length=100), 
              epsilon = list(1.0^2, 1.0^2),
              thickness = c(0, 0),
              d = 1,
@@ -35,13 +38,16 @@ str(M)
 ```
 
 ```
-## List of 12
+## List of 15
+##  $ wavelength  : num 633
 ##  $ k0          : num 0.00993
+##  $ angle       : num [1:100] 0 0.0317 0.0635 0.0952 0.1269 ...
 ##  $ q           : num [1:100] 0 0.0317 0.0634 0.0951 0.1266 ...
 ##  $ reflection  : cplx [1:100] 0+0i 0+0i 0+0i ...
 ##  $ transmission: cplx [1:100] 1+0i 1+0i 1+0i ...
 ##  $ R           : num [1:100] 0 0 0 0 0 0 0 0 0 0 ...
 ##  $ T           : num [1:100] 1 1 1 1 1 1 1 1 1 1 ...
+##  $ A           : num [1:100] 0 0 0 0 0 0 0 0 0 0 ...
 ##  $ dist        :List of 2
 ##   ..$ : num -1
 ##   ..$ : num 1
@@ -62,20 +68,20 @@ str(M)
 
 ```r
 
-# combine results of front vs back illumination simulations (identical here)
-combined <- data.frame(theta = c(stack$theta, stack$theta + pi) * 180/pi,
+# combine results of front vs back illumination simulations (identical here, but anyway...)
+combined <- data.frame(angle = c(stack$angle, stack$angle + pi) * 180/pi,
                       parallel = c(M$Mr.par[[1]], M$Ml.par[[1]]),
                       perpendicular = c(M$Mr.perp[[1]], M$Ml.perp[[1]]),
-                      side = gl(2, length(stack$theta),
+                      side = gl(2, length(stack$angle),
                                 labels=c("front", "back")))
 
 ## basic plot
-qplot(theta, perpendicular, colour=side, data=combined, geom="line")
+qplot(angle, perpendicular, colour=side, data=combined, geom="line")
 
 ## polar plot with two variables
-m <- melt(combined, id=c("theta", "side"))
+m <- melt(combined, id=c("angle", "side"))
 
-ggplot(m, aes(theta, value)) +
+ggplot(m, aes(angle, value)) +
   geom_polygon(aes(fill=variable, colour=variable), alpha=0.5)  +
   scale_x_continuous(breaks = seq(0, 360, by = 45),
                      limits = c(0, 360), expand = c(0, 0)) +
@@ -87,7 +93,7 @@ ggplot(m, aes(theta, value)) +
   guides(fill="none", colour="none")
 ```
 
-![plot of chunk dummy](lfiefpattern/dummy1.png) ![plot of chunk dummy](lfiefpattern/dummy2.png) 
+![plot of chunk dummy](lfiefpatterns/dummy1.png) ![plot of chunk dummy](lfiefpatterns/dummy2.png) 
 
 
 ### Dipole near a thin gold film (Kretschmann configuration)
@@ -99,8 +105,8 @@ In the Kretschmann configuration, molecules situated on the air side will radiat
 ## from left to right
 ## incidence air | metal | glass
 
-back <- list(lambda=632.8,
-             theta = seq(-90, 90, length=1e4)[-c(1, 1e4)] * pi/180, 
+back <- list(wavelength=632.8,
+             angle = seq(-pi/2, pi/2, length=1e4)[-c(1, 1e4)], 
              epsilon = list(1.52^2, epsAg(632.8)$epsilon, 1.0^2),
              thickness = c(0, 50, 0),
              d = 1,
@@ -114,25 +120,25 @@ M.front <- do.call(multilayer, front)
 M.back <- do.call(multilayer, back)
 
 # redefine angles to span 0 - 360 degrees
-theta <- c(front$theta + pi/2, back$theta + 3*pi/2) * 180 / pi
+angle <- c(front$angle + pi/2, back$angle + 3*pi/2) * 180 / pi
 
 ## look at field in first and last media, respectively
 last <- length(M.back$Mr.par)
 intensity.par = c(M.front$Ml.par[[1]] , M.back$Mr.par[[last]])
 intensity.perp = c(M.front$Ml.perp[[1]] , M.back$Mr.perp[[last]])
 
-combined <- data.frame(theta=theta, parallel=intensity.par,
+combined <- data.frame(angle=angle, parallel=intensity.par,
                        perpendicular=intensity.perp,
-                       side = gl(2, length(back$theta),
+                       side = gl(2, length(back$angle),
                                 labels=c("front", "back")))
 
 ## polar plot with two variables
-m <- melt(combined, id=c("theta", "side"))
+m <- melt(combined, id=c("angle", "side"))
 
 # custom labels for polar plot
-mylabels <- c(-90,-45,0,45,90, 45,0,-45) 
+mylabels <- c(-90,-45,0,45,90,45,0,-45) 
 
-ggplot(m, aes(theta, value)) +
+ggplot(m, aes(angle, value)) +
   facet_wrap(~variable, ncol=2) +
   annotate("rect", xmin=180, xmax=360, ymin=1e-2, ymax=100,
            fill="grey95", alpha=0.5) +
@@ -152,7 +158,7 @@ ggplot(m, aes(theta, value)) +
   guides(fill="none",colour="none")
 ```
 
-![plot of chunk kretschmann](lfiefpattern/kretschmann.png) 
+![plot of chunk kretschmann](lfiefpatterns/kretschmann.png) 
 
 
 
