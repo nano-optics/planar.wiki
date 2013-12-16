@@ -3,7 +3,13 @@ _baptiste Auguié -- 16 December, 2013_
 
 Using the angular spectrum decomposition of a gaussian beam in a bundle of plane waves, the near-field profile is calculated on the transmitted side of a thin metal film illuminated under total internal reflection.
 
-## Depth profile
+
+
+
+
+
+
+### Depth profile
 
 
 ```r
@@ -21,7 +27,7 @@ ggplot(xyz, aes(z, field, colour=x, group=x))+
 
 We observe that the field decays exponentially away from the interface with the same characteristic distance across the beam profile.
 
-## Coupling to SPPs
+### Coupling to SPPs
 
 The detrimental effect of the beam size on the field enhancement can be quite dramatic, as soon as the spread of incident angles causes the coupling to SPPs to deteriorate. Here we simulate the LFIEF for silver, with a beam waist varying from 1mm down to 1 micron.
 
@@ -63,7 +69,7 @@ ggplot(all, aes(x/w0/1000, field, group=w0, colour=factor(w0)))+
 ![plot of chunk waist](gaussianbeam/waist.png) 
 
 
-## Beam shift
+### Beam shift
 Under total-internal reflection, the beam undergoes a spatial displacement known as Goos-Hanshen shift. The centre of the beam is displaced from the origin. With the metal layer, we can also excite SPPs which will propagate along the interface as far as tens of microns, depending on the losses.
 
 
@@ -84,7 +90,7 @@ ggplot(xyz, aes(x, field, colour=z, group=z))+
 ![plot of chunk GH](gaussianbeam/GH.png) 
 
 
-## 2D map
+### 2D map
 
 We can calculate the field at a grid of points in 2D or 3D. Here is the result for a slice at $z=10$nm.
 
