@@ -10,12 +10,12 @@ The easiest way to install packages is from within R itself; it will download th
 
 ### Quick way
 
-```
+```r
 install.packages("planar", dependencies = TRUE)
 ```
 
 ### Alternative: step-by-step way: pre-installing required and suggested dependencies manually
-```
+```r
 required <- c("Rcpp", # R/C++ interface
               "RcppArmadillo", # Rcpp interface with the Armadillo linear algebra C++ library
               "statmod", # provides Gauss-Legendre quadrature points for integration
