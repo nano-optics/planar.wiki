@@ -21,8 +21,15 @@ This wiki provides information to start using the package.
 
 [Dipole radiation pattern near a planar interface](wiki/LFIEF_patterns)
 
+[Decay rates of a dipole near a metal (integrand)](wiki/dipole_integrand)
+
+[Decay rates of a dipole near a metal (integrated)](wiki/decay_rates)
+
+[Fluorescence enhancement near a metal](wiki/fluorescence_enhancement)
+
 [Near-field from TIR of gaussian beam](wiki/gaussian_beam) (work in progress)
 
-[Decay rates of a dipole near a metal](wiki/decay_rates)
 
+### Technical checks
 
+[Consistency check between codes](wiki/RTA_consistency)
