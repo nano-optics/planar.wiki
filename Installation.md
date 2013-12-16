@@ -36,13 +36,12 @@ install.packages("planar")
 
 ## Loading the package
 
-```
+```r
 library(planar)
 ?"planar-package" # access to help
 ```
 
 ## General information (theory)
-```
+```r
 vignette(package = "planar")
-
 ```
