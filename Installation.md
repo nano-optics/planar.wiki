@@ -41,11 +41,8 @@ library(planar)
 ?"planar-package" # access to help
 ```
 
-## First steps
+## General information (theory)
 ```
-## Introductory document
 vignette(package = "planar")
 
-## A few examples
-demo(package = "planar")
 ```
