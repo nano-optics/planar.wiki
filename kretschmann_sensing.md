@@ -1,5 +1,5 @@
 ## Sensing in the Kretschmann configuration
-_baptiste Auguié -- 05 December, 2013_
+_baptiste Auguié -- 15 December, 2013_
 
 The Kretschmann configuration is commonly used for _sensing applications_: the sharp resonance associated with the excitation of SPPs at the metal/dielectric interface is strongly sensitive about the refractive index of the dielectric medium. 
 Furthermore, because SPPs are associated with a exponential decay of the electric field in the surrounding medium, the technique provides a surface-sensitive, sub-wavelength, probe.
