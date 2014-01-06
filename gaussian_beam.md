@@ -95,12 +95,6 @@ ggplot(all, aes(x/w0/1000, field, group=w0, colour=factor(w0)))+
 ![plot of chunk waist](gaussianbeam/waist.png) 
 
 
-## Beam shift
-Under total-internal reflection, the beam undergoes a spatial displacement known as Goos-Hanshen shift. The centre of the beam is displaced from the origin. With the metal layer, we can also excite SPPs which will propagate along the interface as far as tens of microns, depending on the losses.
-
-
-
-
 ## 2D map
 
 We can calculate the field at a grid of points in 2D or 3D. Here is the result for a slice at $z=10$nm.
@@ -128,9 +122,6 @@ m <- data.frame(xyz, field=res)
 ```
 
 ![plot of chunk map](gaussianbeam/map.png) 
-
-
-
 
 
 

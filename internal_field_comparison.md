@@ -29,11 +29,13 @@ angle <- 5*pi/180
 #                      nleft = 1.5, nright = 1.0)
 
 struct <- structure(list(epsilon = list(2.25, 2.25, 1.69, 2.89, 1.69, 2.89, 
-1.69, 2.89, 1.69, 2.89, 1.69, 2.89, 1.69, 2.89, -16.6616079251804+1.1106039306309i, 
-1, 1), wavelength = 704, thickness = c(0, 100, 125, 95.5882352941177, 
-                                       125, 95.5882352941177, 125, 95.5882352941177, 125, 95.5882352941177, 
-                                       125, 95.5882352941177, 125, 95.5882352941177, 28, 100, 0), angle = 0, 
-polarisation = "p"), .Names = c("epsilon", "wavelength", 
+                                        1.69, 2.89, 1.69, 2.89, 1.69, 2.89, 
+                                        1.69, 2.89, -16.66+1.11i,1, 1), 
+                         wavelength = 704, 
+                         thickness = c(0, 100, 125, 95.6, 125, 95.6, 125, 95.6, 
+                                       125, 95.6, 125, 95.6, 125, 95.6, 28, 100, 0), 
+                         angle = 0, 
+                         polarisation = "p"), .Names = c("epsilon", "wavelength", 
                                 "thickness", "angle", "polarisation"))
 
 comp <- lfief(wavelength = struct$wavelength, 
@@ -78,5 +80,5 @@ ggplot(d1) +
   scale_fill_brewer(palette="Pastel1")
 ```
 
-![plot of chunk simulation](fieldmultilayer/simulation.png) 
+![plot of chunk simulation](internalfieldcomparison/simulation.png) 
 
