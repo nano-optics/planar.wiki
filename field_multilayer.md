@@ -1,5 +1,6 @@
 ## Local field enhancement factors for a dipole near or inside a multilayer
-_baptiste Auguié -- 16 December, 2013_
+_baptiste Auguié -- 06 January, 2014_
+
 
 
 
@@ -19,27 +20,27 @@ We simulate a thin metal layer sandwiched between glass (incident medium) and ai
 
 
 ```r
-m <- field_profile(wavelength=633, angle=44*pi/180, polarisation='p',
-                   thickness=c(0, 50, 0), dmax=400, res=5000,
-                   epsilon=list(1.5^2, -12+1i, 1.0^2), 
-                   displacement=TRUE)
+m <- lfief(wavelength=633, angle=44*pi/180, polarisation='p',
+           thickness=c(0, 50, 0), dmax=400, res=5000,
+           epsilon=list(1.5^2, -12+1i, 1.0^2), 
+           displacement=TRUE)
 m$L1 <- factor(m$L1, labels=c("glass", "metal", "air"))
 str(m)
 ```
 
 ```
-## 'data.frame':	12000 obs. of  4 variables:
+## 'data.frame':	12000 obs. of  5 variables:
 ##  $ x       : num  0 -0.802 -1.603 -2.405 -3.206 ...
 ##  $ variable: Factor w/ 2 levels "M.par","M.perp": 1 1 1 1 1 1 1 1 1 1 ...
 ##  $ value   : num  0.111 0.11 0.11 0.109 0.109 ...
 ##  $ L1      : Factor w/ 3 levels "glass","metal",..: 1 1 1 1 1 1 1 1 1 1 ...
+##  $ material: Factor w/ 3 levels "n2","metal1",..: 1 1 1 1 1 1 1 1 1 1 ...
 ```
 
 A strong electric field can be noted, particularly for the perpendicular component, which decays exponentially from the metal-air interface: this is characteristic of the excitation of surface plasmon-polaritons.
 
 
 ```r
-
 limits <- ddply(m, .(L1), summarize, 
                 xmin=min(x), xmax=max(x), ymin=-Inf, ymax=Inf)
 

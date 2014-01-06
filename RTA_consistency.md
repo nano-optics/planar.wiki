@@ -1,5 +1,7 @@
 ## Consistency of results between algorithms
-_baptiste Auguié -- 15 December, 2013_
+_baptiste Auguié -- 06 January, 2014_
+
+
 
 Two algorithms are available to calculate the reflection, transmission and absorption characteristics of a multilayer. Here we check the consistency of the results, using both the R and c++ implementations.
 

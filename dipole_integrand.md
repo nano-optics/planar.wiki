@@ -1,16 +1,14 @@
 ## Visualisation of the power loss as a function of in-plane wavevector for a dipole near a thin metal film
-_baptiste Auguié -- 16 December, 2013_
+_baptiste Auguié -- 06 January, 2014_
+
 
 A dipole near a thin silver film can excite SPPs (on either side of the film, if sufficiently thin), resulting in a strong increase of the total decay rate. The calculation of Mtot requires an integral over the full spectrum of plane waves -- propagating (q<1) and evanescent (q>1). Here we visualise the integrand as a function of wavelength and q. 
 
 
 
 
-#### Setting up
-
 
 ```r
-
 integrand <- function(d=1, q, material=epsAg, wavelength=500,...){
   mat <- material(wavelength)
   int <- integrand_mtot(d=d, q=q, wavelength= mat$wavelength*1e3,
@@ -38,7 +36,7 @@ ggplot(spps, aes(q, k0, fill=value))+
   theme(panel.background=element_rect(fill=NA))
 ```
 
-![plot of chunk unnamed-chunk-2](dipoleintegrand/unnamed-chunk-21.png) 
+![plot of chunk setup](dipoleintegrand/setup1.png) 
 
 ```r
 
@@ -54,7 +52,7 @@ ggplot(dimage, aes(q, value))+
   theme(panel.background=element_rect(fill=NA))
 ```
 
-![plot of chunk unnamed-chunk-2](dipoleintegrand/unnamed-chunk-22.png) 
+![plot of chunk setup](dipoleintegrand/setup2.png) 
 
 
 At very large q, the system is well-described by quasi-static image dipole interaction with a slow decay. This results in a time-consuming integration for Mtot, unless special care is taken to transform the integrand; in `dipole()`, the following transformation is used, $$\int_a^\infty f(x)dx = \int_0^1 f(a + t/(1-t)). 1 / (1-t)^2 dt$$

@@ -1,5 +1,7 @@
 ## Total and radiative decay rate modifications for a dipole near a semi-infinite metal interface
-_baptiste Auguié -- 16 December, 2013_
+_baptiste Auguié -- 06 January, 2014_
+
+
 
 A dipole is placed near a semi-infinite air/metal interface with orientation either parallel or perpendicular to the interface.
 
@@ -10,7 +12,6 @@ A dipole is placed near a semi-infinite air/metal interface with orientation eit
 
 
 ```r
-
 wvl <- seq(200, 1000, by = 2)
 silver <- epsAg(wvl)
 gold <- epsAu(wvl)

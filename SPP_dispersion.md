@@ -1,22 +1,17 @@
 ## Dispersion of surface plasmon-polaritons
-_baptiste Auguié -- 15 December, 2013_
+_baptiste Auguié -- 06 January, 2014_
+
+
 
 SPPs are dispersive waves -- their excitation energy varies with the angle of incidence, or, more generally, the in-plane projection of the incident wavevector. We can directly observe this dispersion curve in the reflectivity calculated in the Kretschmann configuration.
 
 
-```
-## Loading required package: dielectric
-## Loading required package: reshape2
-## Loading required package: grid
-## Loading required package: plyr
-```
 
 
 ### Kretschmann configuration
 
 
 ```r
-
 k0 <- seq(1e-4, 3e-2, length=500)
 wvl <- 2*pi/k0
 silver <- epsAg(wvl)
@@ -55,7 +50,6 @@ In the case of a thin film, two SPP modes propagating on either side hybridize a
 
 
 ```r
-
 k0 <- seq(1e-4, 2e-2, length=500)
 wvl <- 2*pi/k0
 silver <- epsAg(wvl)

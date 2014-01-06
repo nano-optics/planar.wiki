@@ -1,5 +1,6 @@
 ## Sensing in the Kretschmann configuration
-_baptiste Auguié -- 15 December, 2013_
+_baptiste Auguié -- 06 January, 2014_
+
 
 The Kretschmann configuration is commonly used for _sensing applications_: the sharp resonance associated with the excitation of SPPs at the metal/dielectric interface is strongly sensitive about the refractive index of the dielectric medium. 
 Furthermore, because SPPs are associated with a exponential decay of the electric field in the surrounding medium, the technique provides a surface-sensitive, sub-wavelength, probe.
@@ -38,7 +39,6 @@ simulation <- function(thickness = 0, n1 = n2, n2 = 1) {
 
 
 ```r
-
 ## loop over parameters
 parameters <- function(res = 10) data.frame(n2 = seq(1, 1.5, length = res))
 
@@ -69,7 +69,6 @@ We now look at the effect of changing the refractive index of a thin layer, of v
 
 
 ```r
-
 ## loop over parameters
 parameters <- function(res = 10) expand.grid(thickness = c(10, 50, 100, 400), 
     n1 = seq(1, 1.5, length = res))

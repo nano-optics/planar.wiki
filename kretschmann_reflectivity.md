@@ -1,5 +1,6 @@
 ## Surface plasmon-polaritons in the Kretschmann configuration
-_baptiste Auguié -- 15 December, 2013_
+_baptiste Auguié -- 06 January, 2014_
+
 
 The Kretschmann configuration consists of a thin metal film, typically 50nm of gold or silver, deposited on top of a high-index prism (n=1.5 for glass). Light incident from the prism side undergoes total internal reflection (TIR) above ~45 degrees (internal angle). The evanescent field associated with TIR penetrates the metal and may couple to surface plasmon-polaritons supported at the air/metal interface.
 
@@ -70,7 +71,6 @@ We now look at the effect of changing the thickness of the metal layer, from non
 
 
 ```r
-
 simulation <- function(thickness = 50) {
     results <- recursive_fresnelcpp(epsilon = list(1.5^2, gold$epsilon, 1^2), 
         wavelength = gold$wavelength, thickness = c(0, thickness, 0), angle = pi/180 * 

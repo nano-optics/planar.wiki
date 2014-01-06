@@ -1,5 +1,6 @@
 ## Dipole radiation patterns
-_baptiste Auguié -- 15 December, 2013_
+_baptiste Auguié -- 06 January, 2014_
+
 
 Applying optical reciprocity to the problem of dipolar emission near a planar interface, we can obtain the radiation pattern (intensity vs angle) by modelling the near-field at the dipole location for plane-wave illumination at a range of incident angles.
 

@@ -1,5 +1,7 @@
 ## Fluorescence enhancement vs distance in the Kretschmann configuration
-_baptiste Auguié -- 16 December, 2013_
+_baptiste Auguié -- 06 January, 2014_
+
+
 
 Molecules in the vicinity of the metal surface experience a higher local field due to the excitation of SPPs, but also a possible quenching of the fluorescence emission as the non-radiative decay rate increases dramatically at short distances. Here we look at the relative contributions of the two effects as a function of distance and incident angle.
 
@@ -114,7 +116,7 @@ qplot(d, value, data=m, geom="line", colour=I("blue")) +
   theme(panel.background=element_rect(fill=NA))
 ```
 
-![plot of chunk unnamed-chunk-2](fluorescenceenhancement/unnamed-chunk-2.png) 
+![plot of chunk setup](fluorescenceenhancement/setup.png) 
 
 
 The net enhancement factor (or quenching) of the fluorescence is a relatively smooth function of the distance to the metal interface. For separations shorter than about 10 nanometres, the non-radiative decay rate enhancement dominates Mtot and a strong quenching is observed. A broad maximum is observed at a distance of about 20 nm. 
@@ -123,7 +125,6 @@ Qualitatively similar results are obtained at other angles of incidence, but wit
 
 
 ```r
-
 results <- fluorescence.enhancement(d=20, thetaex=seq(50, 55,length=300)*pi/180,
                                  Nquadrature1 = 15, Nquadrature2 = 135,
                                  Nquadrature3 = 135, GL=TRUE)

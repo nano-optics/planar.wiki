@@ -1,5 +1,7 @@
 ## Reflectivity of a Bragg stack with varying number of layers
-_baptiste Auguié -- 16 December, 2013_
+_baptiste Auguié -- 06 January, 2014_
+
+
 
 Reproducing Fig. 6.6, p. 188 of Mac Leod's Thin Film Optical Filters. The structure is a stack of $\lambda/4$ layers of alternating indices $n_H$ (high) and $n_L$ (low) on a glass substrate. 
 
