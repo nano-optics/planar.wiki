@@ -1,9 +1,7 @@
 ## Visualisation of the power loss as a function of in-plane wavevector for a dipole near a thin metal film
-_baptiste Auguié -- 06 January, 2014_
-
+_baptiste Auguié -- 22 June, 2014_
 
 A dipole near a thin silver film can excite SPPs (on either side of the film, if sufficiently thin), resulting in a strong increase of the total decay rate. The calculation of Mtot requires an integral over the full spectrum of plane waves -- propagating (q<1) and evanescent (q>1). Here we visualise the integrand as a function of wavelength and q. 
-
 
 
 
@@ -39,7 +37,6 @@ ggplot(spps, aes(q, k0, fill=value))+
 ![plot of chunk setup](dipoleintegrand/setup1.png) 
 
 ```r
-
 ## focus on the dipole-image region at very large kx
 dimage <- integrand(q=seq(0,3e8, length=300), wavelength=2*pi/2.0e-5)
 
@@ -53,6 +50,5 @@ ggplot(dimage, aes(q, value))+
 ```
 
 ![plot of chunk setup](dipoleintegrand/setup2.png) 
-
 
 At very large q, the system is well-described by quasi-static image dipole interaction with a slow decay. This results in a time-consuming integration for Mtot, unless special care is taken to transform the integrand; in `dipole()`, the following transformation is used, $$\int_a^\infty f(x)dx = \int_0^1 f(a + t/(1-t)). 1 / (1-t)^2 dt$$

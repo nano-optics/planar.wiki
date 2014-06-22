@@ -1,10 +1,8 @@
 ## Dispersion of surface plasmon-polaritons
-_baptiste Auguié -- 06 January, 2014_
-
+_baptiste Auguié -- 22 June, 2014_
 
 
 SPPs are dispersive waves -- their excitation energy varies with the angle of incidence, or, more generally, the in-plane projection of the incident wavevector. We can directly observe this dispersion curve in the reflectivity calculated in the Kretschmann configuration.
-
 
 
 
@@ -42,7 +40,6 @@ ggplot(m, aes(q, k0, fill=value)) +
 
 ![plot of chunk kretschmann](sppdispersion/kretschmann.png) 
 
-
 ### Dispersion curve of coupled-SPPs on a thin free standing metal film
 
 Free propagating light cannot couple directly to SPPs, due to the momentum mismatch (SPPs are outside of the light cone). However, a dipole emitter located in the proximity of a metal film may couple via its near-field to evanescent SPPs. Here we plot the squared modulus of the Fresnel reflection coefficient for such a configuration. The values become much greater than 1 when SPPs are excited, because we are approaching a pole in the complex Fresnel coefficient. These values do not contradict the conservation of energy because we are dealing with evanescent waves carrying no energy across the boundary.
@@ -79,4 +76,3 @@ ggplot(m, aes(q, k0, fill=value)) +
 ```
 
 ![plot of chunk coupled](sppdispersion/coupled.png) 
-

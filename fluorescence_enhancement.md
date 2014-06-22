@@ -1,10 +1,8 @@
 ## Fluorescence enhancement vs distance in the Kretschmann configuration
-_baptiste Auguié -- 06 January, 2014_
-
+_baptiste Auguié -- 22 June, 2014_
 
 
 Molecules in the vicinity of the metal surface experience a higher local field due to the excitation of SPPs, but also a possible quenching of the fluorescence emission as the non-radiative decay rate increases dramatically at short distances. Here we look at the relative contributions of the two effects as a function of distance and incident angle.
-
 
 
 
@@ -118,7 +116,6 @@ qplot(d, value, data=m, geom="line", colour=I("blue")) +
 
 ![plot of chunk setup](fluorescenceenhancement/setup.png) 
 
-
 The net enhancement factor (or quenching) of the fluorescence is a relatively smooth function of the distance to the metal interface. For separations shorter than about 10 nanometres, the non-radiative decay rate enhancement dominates Mtot and a strong quenching is observed. A broad maximum is observed at a distance of about 20 nm. 
 
 Qualitatively similar results are obtained at other angles of incidence, but with a decrease of intensity for $M_{ex}$ and $F = M_{ex} \cdot M_{fluo} / M_{tot}$ as we depart from the optimal coupling of incident light to SPPs. The optimal angle of excitation is 53 degrees, but at the Raman-shifted wavelenth of fluorescence the emission peaks at about 52.3 degrees, which we will consider fixed for the collection (a more throrough calculation would consider the full solid angle defined by the collection optics).
@@ -141,7 +138,6 @@ qplot(thetaex*180/pi, value, data=m, geom="line", colour=variable) +
 ![plot of chunk angles](fluorescenceenhancement/angles1.png) 
 
 ```r
-
 results <- fluorescence.enhancement(d=seq(1,300, length=300), 
                                     thetaex=seq(51, 54, length=300)*pi/180,
                                     thetafluo = 52.3*pi/180,
@@ -156,4 +152,3 @@ ggplot(m, aes(d, thetaex*180/pi, fill=value)) + geom_raster()+
 ```
 
 ![plot of chunk angles](fluorescenceenhancement/angles2.png) 
-

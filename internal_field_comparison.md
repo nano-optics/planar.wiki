@@ -1,10 +1,8 @@
 ## Consistency check between modulus of E squared and LFIEFs
-_baptiste Auguié -- 06 January, 2014_
-
+_baptiste Auguié -- 22 June, 2014_
 
 
 The internal electric field can be calculated with two different codes; here we check that the results are consistent.
-
 
 
 
@@ -15,7 +13,6 @@ library(ggplot2)
 require(reshape2)
 require(plyr)
 ```
-
 Simulation of the optical response of a thin gold film deposited onto a Bragg mirror, with incidence at 5 degrees and p-polarisation. The sum of $M_{par}$ and $M_{perp}$ gives $\left|\mathbf{E}\right|^2$
 
 ```r
@@ -81,4 +78,3 @@ ggplot(d1) +
 ```
 
 ![plot of chunk simulation](internalfieldcomparison/simulation.png) 
-

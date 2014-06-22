@@ -1,10 +1,8 @@
 ## Reflectivity of a Bragg stack with varying number of layers
-_baptiste Auguié -- 06 January, 2014_
-
+_baptiste Auguié -- 22 June, 2014_
 
 
 Reproducing Fig. 6.6, p. 188 of Mac Leod's Thin Film Optical Filters. The structure is a stack of $\lambda/4$ layers of alternating indices $n_H$ (high) and $n_L$ (low) on a glass substrate. 
-
 
 
 
@@ -30,7 +28,6 @@ make_stack <- function(n = 3, wavelength=seq(300, 700),
 data.frame(res[c("wavelength","k0", "R")])
 }
 ```
-
 With this function, we can simulate the optical response for a number of parameters using the convenient syntax of the plyr package (equivalent to for loops over sets of parameters). Here we compare stacks with increasing number of layers, and various incident angles. 
 
 
@@ -50,6 +47,5 @@ ggplot(all)+ facet_grid(angle.d ~ .)+
 ```
 
 ![plot of chunk simulation](braggstack/simulation.png) 
-
 
 With increasing number of layers, the reflectivity stop-band becomes stronger, with a more rectangular transfer function. Side-bands also develop accordingly, however, with higher and higher frequency. The position of the stopband shifts with incident angle, as the projection of the k-vector determines the resonance condition.

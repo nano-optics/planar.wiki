@@ -1,10 +1,8 @@
 ## Consistency of results between algorithms
-_baptiste Auguié -- 06 January, 2014_
-
+_baptiste Auguié -- 22 June, 2014_
 
 
 Two algorithms are available to calculate the reflection, transmission and absorption characteristics of a multilayer. Here we check the consistency of the results, using both the R and c++ implementations.
-
 
 
 
@@ -20,7 +18,6 @@ library(reshape2)
 wvl <- seq(200, 1000,by=2)
 gold <- epsAu(wvl)
 ```
-
 Simulation of the optical response of a thin gold film sandwiched between glass and water, with incidence at 20 degrees.
 
 ```r
@@ -75,4 +72,3 @@ ggplot(test, aes(wavelength, value, colour=L1, linetype=variable,
 ```
 
 ![plot of chunk simulation](rtaconsistency/simulation.png) 
-

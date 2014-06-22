@@ -1,13 +1,11 @@
 ## Surface plasmon-polaritons in the Kretschmann configuration
-_baptiste Auguié -- 06 January, 2014_
-
+_baptiste Auguié -- 22 June, 2014_
 
 The Kretschmann configuration consists of a thin metal film, typically 50nm of gold or silver, deposited on top of a high-index prism (n=1.5 for glass). Light incident from the prism side undergoes total internal reflection (TIR) above ~45 degrees (internal angle). The evanescent field associated with TIR penetrates the metal and may couple to surface plasmon-polaritons supported at the air/metal interface.
 
 Here we model the optical properties of such a system, starting with the angular variation of the reflectivity.
 
 ### Reflectivity against internal incident angle for the Kretschmann configuration, at fixed wavelength
-
 
 
 
@@ -21,7 +19,6 @@ require(reshape2)
 library(gridExtra)
 require(plyr)
 ```
-
 
 #### Modelling the reflectivity
 
@@ -40,13 +37,12 @@ str(results)
 ##  $ k0          : num 0.00993
 ##  $ angle       : num [1:2000] 0 0.000786 0.001572 0.002357 0.003143 ...
 ##  $ q           : num [1:2000] 0 0.000786 0.001572 0.002357 0.003143 ...
-##  $ reflection  : cplx [1:2000] 0.599+0.709i 0.599+0.709i 0.599+0.709i ...
+##  $ reflection  : cplx [1:2000] -0.599-0.709i -0.599-0.709i -0.599-0.709i ...
 ##  $ transmission: cplx [1:2000] 0.142-0.122i 0.142-0.122i 0.142-0.122i ...
 ##  $ R           : num [1:2000] 0.861 0.861 0.861 0.861 0.861 ...
 ##  $ T           : num [1, 1:2000] 0.0524 0.0524 0.0524 0.0524 0.0524 ...
 ##  $ A           : num [1, 1:2000] 0.0868 0.0868 0.0868 0.0868 0.0868 ...
 ```
-
 
 #### Plotting the results
 
@@ -63,7 +59,6 @@ ggplot(m) + geom_vline(aes(xintercept = x), data = data.frame(x = tir), linetype
 ```
 
 ![plot of chunk reflectivity](kretschmannreflectivity/reflectivity.png) 
-
 
 #### Variation of the parameters, and effect on the resonance
 
@@ -103,7 +98,6 @@ grid.arrange(p1, p2, nrow = 2)
 
 
 
-
 ```r
 minimum <- ddply(subset(d2, angle > tir * pi/180 & thickness > 5), .(thickness), 
     summarize, angle = angle[which.min(R)] * 180/pi, min = min(R))
@@ -112,4 +106,3 @@ ggplot(melt(minimum, id = "thickness")) + facet_grid(variable ~ ., scales = "fre
 ```
 
 ![plot of chunk variation](kretschmannreflectivity/variation.png) 
-

@@ -1,10 +1,7 @@
 ## Near-field profile under gaussian-beam illumination
-_baptiste Auguié -- 06 January, 2014_
-
+_baptiste Auguié -- 22 June, 2014_
 
 Using the angular spectrum decomposition of a gaussian beam in a bundle of plane waves, the near-field profile is calculated on the transmitted side of a thin metal film illuminated under total internal reflection.
-
-
 
 
 
@@ -32,7 +29,6 @@ qplot(results$angle*180/pi, enhancement, geom="line")+
 ```
 
 ![plot of chunk pw](gaussianbeam/pw.png) 
-
 ## Depth profile
 
 
@@ -56,12 +52,11 @@ ggplot(xyz, aes(z, field, colour=factor(x)))+
 ```
 
 ![plot of chunk depth](gaussianbeam/depth.png) 
-
-We observe that the field decays exponentially away from the interface with the same characteristic distance across the beam profile.
+We observe that the field decays exponentially away from the gold/dielectric interface ($z>50$nm) with the same characteristic distance across the beam profile. The discontinuity at $z=100$nm occurs because of the transition between two dielectrics with slightly different refractive index (1.1 and 1.0, respectively).
 
 ## Coupling to SPPs
 
-The detrimental effect of the beam size on the field enhancement can be quite dramatic, as soon as the spread of incident angles causes the coupling to SPPs to deteriorate. Here we simulate the LFIEF for silver, with a beam waist varying from 1mm down to 1 micron.
+The detrimental effect of the beam size on the field enhancement can be quite dramatic, as soon as the spread of incident angles causes the coupling to SPPs to deteriorate. Here we simulate the LFIEF for silver, with a beam waist varying from 1mm down to 2 microns.
 
 
 ```r
@@ -94,10 +89,9 @@ ggplot(all, aes(x/w0/1000, field, group=w0, colour=factor(w0)))+
 
 ![plot of chunk waist](gaussianbeam/waist.png) 
 
-
 ## 2D map
 
-We can calculate the field at a grid of points in 2D or 3D. Here is the result for a slice at $z=10$nm.
+We can calculate the field at a grid of points in 2D or 3D. Here is the result for a slice at $z=51$nm, for a beam waist of 2 microns (poor coupling).
 
 
 ```r
@@ -122,7 +116,6 @@ m <- data.frame(xyz, field=res)
 ```
 
 ![plot of chunk map](gaussianbeam/map.png) 
-
 
 
 

@@ -1,10 +1,8 @@
 ## Total and radiative decay rate modifications for a dipole near a semi-infinite metal interface
-_baptiste Auguié -- 06 January, 2014_
-
+_baptiste Auguié -- 22 June, 2014_
 
 
 A dipole is placed near a semi-infinite air/metal interface with orientation either parallel or perpendicular to the interface.
-
 
 
 
@@ -39,7 +37,6 @@ distance <- function(d = 1, material = "silver", ...) {
 }
 ```
 
-
 Reproducing Fig. 6.1, p. 304 from Principles of Surface-Enhanced Raman Spectroscopy. 
 
 
@@ -63,14 +60,12 @@ all <- mdply(params, distance)
 ```
 
 ```r
-
 ggplot(all, aes(wavelength, value, colour = factor(d), linetype = orientation)) + 
     facet_grid(variable ~ material, scales = "free_y") + geom_path() + labs(colour = "distance /nm", 
     y = "EM enhancement factor", x = "wavelength /nm") + scale_y_log10()
 ```
 
 ![plot of chunk simulation](decayrates/simulation.png) 
-
 
 The total decay rates peak at the wavelength of excitation of planar SPPs ($\varepsilon=-1$) at the interface, they represent a non-radiative loss channel. The radiative decay rate in the upper medium has a trough at the wavelength where $\varepsilon=0$ ($D=0$ in the metal, by continuity $En=0$ above the interface), therefore by virtue of reciprocity the perpendicular dipole will not emit.
 

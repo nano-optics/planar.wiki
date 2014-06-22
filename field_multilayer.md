@@ -1,7 +1,5 @@
 ## Local field enhancement factors for a dipole near or inside a multilayer
-_baptiste Auguié -- 06 January, 2014_
-
-
+_baptiste Auguié -- 22 June, 2014_
 
 
 
@@ -14,7 +12,6 @@ library(ggplot2)
 require(reshape2)
 require(plyr)
 ```
-
 
 We simulate a thin metal layer sandwiched between glass (incident medium) and air, illuminated from the glass side under p-polarisation, at 44 degrees (Kretschmann configuration). The electric field is normalised by the permittivity of each layer to exemplify the continuity of electric displacement (squared, here) across interfaces.
 
@@ -36,7 +33,6 @@ str(m)
 ##  $ L1      : Factor w/ 3 levels "glass","metal",..: 1 1 1 1 1 1 1 1 1 1 ...
 ##  $ material: Factor w/ 3 levels "n2","metal1",..: 1 1 1 1 1 1 1 1 1 1 ...
 ```
-
 A strong electric field can be noted, particularly for the perpendicular component, which decays exponentially from the metal-air interface: this is characteristic of the excitation of surface plasmon-polaritons.
 
 
@@ -58,4 +54,3 @@ limits <- ddply(m, .(L1), summarize,
 ```
 
 ![plot of chunk plot](fieldmultilayer/plot.png) 
-
