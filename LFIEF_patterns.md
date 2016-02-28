@@ -1,5 +1,5 @@
 ## Dipole radiation patterns
-_baptiste Auguié -- 22 June, 2014_
+_baptiste Auguié -- 28 February, 2016_
 
 Applying optical reciprocity to the problem of dipolar emission near a planar interface, we can obtain the radiation pattern (intensity vs angle) by modelling the near-field at the dipole location for plane-wave illumination at a range of incident angles.
 
@@ -90,7 +90,7 @@ ggplot(m, aes(angle, value)) +
   guides(fill="none", colour="none")
 ```
 
-![plot of chunk dummy](lfiefpatterns/dummy1.png) ![plot of chunk dummy](lfiefpatterns/dummy2.png) 
+![plot of chunk dummy](lfiefpatterns/dummy-1.png) ![plot of chunk dummy](lfiefpatterns/dummy-2.png) 
 
 ### Dipole near a thin gold film (Kretschmann configuration)
 
@@ -154,7 +154,7 @@ ggplot(m, aes(angle, value)) +
   guides(fill="none",colour="none")
 ```
 
-![plot of chunk kretschmann](lfiefpatterns/kretschmann.png) 
+![plot of chunk kretschmann](lfiefpatterns/kretschmann-1.png) 
 
 
 

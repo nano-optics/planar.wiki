@@ -1,5 +1,5 @@
 ## Near-field profile under gaussian-beam illumination
-_baptiste Auguié -- 22 June, 2014_
+_baptiste Auguié -- 28 February, 2016_
 
 Using the angular spectrum decomposition of a gaussian beam in a bundle of plane waves, the near-field profile is calculated on the transmitted side of a thin metal film illuminated under total internal reflection.
 
@@ -28,7 +28,7 @@ qplot(results$angle*180/pi, enhancement, geom="line")+
   labs(x="incident angle /degrees", y=expression("|E|"^2))
 ```
 
-![plot of chunk pw](gaussianbeam/pw.png) 
+![plot of chunk pw](gaussianbeam/pw-1.png) 
 ## Depth profile
 
 
@@ -51,7 +51,7 @@ ggplot(xyz, aes(z, field, colour=factor(x)))+
        colour=expression("x /nm")) 
 ```
 
-![plot of chunk depth](gaussianbeam/depth.png) 
+![plot of chunk depth](gaussianbeam/depth-1.png) 
 We observe that the field decays exponentially away from the gold/dielectric interface ($z>50$nm) with the same characteristic distance across the beam profile. The discontinuity at $z=100$nm occurs because of the transition between two dielectrics with slightly different refractive index (1.1 and 1.0, respectively).
 
 ## Coupling to SPPs
@@ -77,8 +77,8 @@ all <- mdply(params, simulation)
 
 ggplot(all, aes(x/w0/1000, field, group=w0, colour=factor(w0)))+
   geom_line() + 
-  geom_vline(aes(x=0,y=NULL),lty=2) +
-  geom_hline(aes(x=0,yintercept=maxi),lty=3) +
+  geom_vline(aes(xintercept=0),lty=2) +
+  geom_hline(aes(yintercept=maxi),lty=3) +
   annotate("text", label="plane-wave", y=maxi, x=-2.5, vjust=1, fontface="italic") +
   labs(x=expression(x/w[0]), y=expression("|E|"^2), 
        colour=expression(w[0]/mu*m)) +
@@ -87,7 +87,7 @@ ggplot(all, aes(x/w0/1000, field, group=w0, colour=factor(w0)))+
   theme(panel.background=element_rect(fill=NA))
 ```
 
-![plot of chunk waist](gaussianbeam/waist.png) 
+![plot of chunk waist](gaussianbeam/waist-1.png) 
 
 ## 2D map
 
@@ -115,7 +115,7 @@ m <- data.frame(xyz, field=res)
   coord_fixed()
 ```
 
-![plot of chunk map](gaussianbeam/map.png) 
+![plot of chunk map](gaussianbeam/map-1.png) 
 
 
 

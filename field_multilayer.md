@@ -1,5 +1,5 @@
 ## Local field enhancement factors for a dipole near or inside a multilayer
-_baptiste Auguié -- 22 June, 2014_
+_baptiste Auguié -- 28 February, 2016_
 
 
 
@@ -53,4 +53,4 @@ limits <- ddply(m, .(L1), summarize,
   theme_minimal()
 ```
 
-![plot of chunk plot](fieldmultilayer/plot.png) 
+![plot of chunk plot](fieldmultilayer/plot-1.png) 

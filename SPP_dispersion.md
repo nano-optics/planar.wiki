@@ -1,5 +1,5 @@
 ## Dispersion of surface plasmon-polaritons
-_baptiste Auguié -- 22 June, 2014_
+_baptiste Auguié -- 28 February, 2016_
 
 
 SPPs are dispersive waves -- their excitation energy varies with the angle of incidence, or, more generally, the in-plane projection of the incident wavevector. We can directly observe this dispersion curve in the reflectivity calculated in the Kretschmann configuration.
@@ -38,7 +38,7 @@ ggplot(m, aes(q, k0, fill=value)) +
   theme_minimal()
 ```
 
-![plot of chunk kretschmann](sppdispersion/kretschmann.png) 
+![plot of chunk kretschmann](sppdispersion/kretschmann-1.png) 
 
 ### Dispersion curve of coupled-SPPs on a thin free standing metal film
 
@@ -75,4 +75,4 @@ ggplot(m, aes(q, k0, fill=value)) +
   theme_minimal()
 ```
 
-![plot of chunk coupled](sppdispersion/coupled.png) 
+![plot of chunk coupled](sppdispersion/coupled-1.png) 

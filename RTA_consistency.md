@@ -1,5 +1,5 @@
 ## Consistency of results between algorithms
-_baptiste Auguié -- 22 June, 2014_
+_baptiste Auguié -- 28 February, 2016_
 
 
 Two algorithms are available to calculate the reflection, transmission and absorption characteristics of a multilayer. Here we check the consistency of the results, using both the R and c++ implementations.
@@ -71,4 +71,4 @@ ggplot(test, aes(wavelength, value, colour=L1, linetype=variable,
   labs(y="", colour="code", linetype="variable")
 ```
 
-![plot of chunk simulation](rtaconsistency/simulation.png) 
+![plot of chunk simulation](rtaconsistency/simulation-1.png) 

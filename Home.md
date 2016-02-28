@@ -11,6 +11,8 @@ This wiki provides information to start using the package.
 
 [Stop-band of a multilayer stack](wiki/bragg_stack)
 
+[Tamm plasmons (DBR terminated with metal layer)](wiki/tamm)
+
 [Internal field in a multilayer stack](wiki/field_multilayer)
 
 [Reflectivity against angle in the Kretschmann configuration](wiki/kretschmann_reflectivity)

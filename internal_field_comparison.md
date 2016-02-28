@@ -1,5 +1,5 @@
 ## Consistency check between modulus of E squared and LFIEFs
-_baptiste Auguié -- 22 June, 2014_
+_baptiste Auguié -- 28 February, 2016_
 
 
 The internal electric field can be calculated with two different codes; here we check that the results are consistent.
@@ -77,4 +77,4 @@ ggplot(d1) +
   scale_fill_brewer(palette="Pastel1")
 ```
 
-![plot of chunk simulation](internalfieldcomparison/simulation.png) 
+![plot of chunk simulation](internalfieldcomparison/simulation-1.png) 

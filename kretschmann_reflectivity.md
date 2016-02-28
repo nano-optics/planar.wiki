@@ -1,5 +1,5 @@
 ## Surface plasmon-polaritons in the Kretschmann configuration
-_baptiste Auguié -- 22 June, 2014_
+_baptiste Auguié -- 28 February, 2016_
 
 The Kretschmann configuration consists of a thin metal film, typically 50nm of gold or silver, deposited on top of a high-index prism (n=1.5 for glass). Light incident from the prism side undergoes total internal reflection (TIR) above ~45 degrees (internal angle). The evanescent field associated with TIR penetrates the metal and may couple to surface plasmon-polaritons supported at the air/metal interface.
 
@@ -58,7 +58,7 @@ ggplot(m) + geom_vline(aes(xintercept = x), data = data.frame(x = tir), linetype
     expand = c(0, 0), breaks = seq(0, 90, by = 15))
 ```
 
-![plot of chunk reflectivity](kretschmannreflectivity/reflectivity.png) 
+![plot of chunk reflectivity](kretschmannreflectivity/reflectivity-1.png) 
 
 #### Variation of the parameters, and effect on the resonance
 
@@ -94,7 +94,7 @@ p2 <- ggplot(d2) + geom_raster(aes(angle * 180/pi, thickness, fill = R)) + scale
 grid.arrange(p1, p2, nrow = 2)
 ```
 
-![plot of chunk loop](kretschmannreflectivity/loop.png) 
+![plot of chunk loop](kretschmannreflectivity/loop-1.png) 
 
 
 
@@ -105,4 +105,4 @@ ggplot(melt(minimum, id = "thickness")) + facet_grid(variable ~ ., scales = "fre
     geom_line(aes(thickness, value)) + labs(y = "", x = "thickness /nm")
 ```
 
-![plot of chunk variation](kretschmannreflectivity/variation.png) 
+![plot of chunk variation](kretschmannreflectivity/variation-1.png) 

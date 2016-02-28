@@ -1,5 +1,5 @@
 ## Sensing in the Kretschmann configuration
-_baptiste Auguié -- 22 June, 2014_
+_baptiste Auguié -- 28 February, 2016_
 
 The Kretschmann configuration is commonly used for _sensing applications_: the sharp resonance associated with the excitation of SPPs at the metal/dielectric interface is strongly sensitive about the refractive index of the dielectric medium. 
 Furthermore, because SPPs are associated with a exponential decay of the electric field in the surrounding medium, the technique provides a surface-sensitive, sub-wavelength, probe.
@@ -54,7 +54,7 @@ p2 <- ggplot(d2) + geom_raster(aes(angle * 180/pi, n2, fill = R)) + scale_y_cont
 grid.arrange(p1, p2, nrow = 1)
 ```
 
-![plot of chunk loop](kretschmannsensing/loop.png) 
+![plot of chunk loop](kretschmannsensing/loop-1.png) 
 
 
 ### Local sensitivity
@@ -77,5 +77,5 @@ ggplot(d1) + facet_grid(thickness ~ ., scales = "free") + geom_line(aes(angle *
     theme(panel.margin = unit(1, "lines"))
 ```
 
-![plot of chunk variation](kretschmannsensing/variation.png) 
+![plot of chunk variation](kretschmannsensing/variation-1.png) 
 For an optical thickness approaching $\lambda / 2$, a new reflectivity dip appears, that is associated with the excitation of a guided mode. It is sharper than the standard SPP mode, because the modal field is mostly located in the dielectric layer.
