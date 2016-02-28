@@ -1,5 +1,5 @@
 ## Fluorescence enhancement vs distance in the Kretschmann configuration
-_baptiste Auguié -- 28 February, 2016_
+_baptiste Auguié -- 29 February, 2016_
 
 
 Molecules in the vicinity of the metal surface experience a higher local field due to the excitation of SPPs, but also a possible quenching of the fluorescence emission as the non-radiative decay rate increases dramatically at short distances. Here we look at the relative contributions of the two effects as a function of distance and incident angle.

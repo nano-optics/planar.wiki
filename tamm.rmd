@@ -6,7 +6,7 @@ library(knitr)
 library(ggplot2)
 library(reshape2)
 library(dielectric)
-knitr::opts_chunk$set(fig.path='tamm')
+# knitr::opts_chunk$set(fig.path='tamm')
 knitr::read_demo("tamm", package="planar")
 
 ```

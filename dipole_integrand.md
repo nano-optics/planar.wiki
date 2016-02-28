@@ -1,5 +1,5 @@
 ## Visualisation of the power loss as a function of in-plane wavevector for a dipole near a thin metal film
-_baptiste Auguié -- 28 February, 2016_
+_baptiste Auguié -- 29 February, 2016_
 
 A dipole near a thin silver film can excite SPPs (on either side of the film, if sufficiently thin), resulting in a strong increase of the total decay rate. The calculation of Mtot requires an integral over the full spectrum of plane waves -- propagating (q<1) and evanescent (q>1). Here we visualise the integrand as a function of wavelength and q. 
 

@@ -1,9 +1,17 @@
 ## Near-field profile under gaussian-beam illumination
-_baptiste Auguié -- 28 February, 2016_
+_baptiste Auguié -- 29 February, 2016_
 
 Using the angular spectrum decomposition of a gaussian beam in a bundle of plane waves, the near-field profile is calculated on the transmitted side of a thin metal film illuminated under total internal reflection.
 
 
+```
+## 
+## Attaching package: 'rgl'
+## 
+## The following objects are masked from 'package:knitr':
+## 
+##     hook_rgl, hook_webgl
+```
 
 
 

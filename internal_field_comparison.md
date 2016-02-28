@@ -1,5 +1,5 @@
 ## Consistency check between modulus of E squared and LFIEFs
-_baptiste Auguié -- 28 February, 2016_
+_baptiste Auguié -- 29 February, 2016_
 
 
 The internal electric field can be calculated with two different codes; here we check that the results are consistent.

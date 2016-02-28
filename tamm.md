@@ -1,5 +1,5 @@
 ## Tamm plasmons
-_baptiste Auguié -- 28 February, 2016_
+_baptiste Auguié -- 29 February, 2016_
 
 
 
@@ -11,6 +11,7 @@ opts_chunk$set(fig.path="sppdispersion/",
                warning=FALSE,error=FALSE,message=FALSE,tidy=FALSE)
 library(ggplot2)
 theme_set(theme_minimal() + theme(panel.border=element_rect(fill=NA)))
+
 # prettier palette
 palette(palette_tamm)
 
@@ -23,18 +24,11 @@ scale_fill_discrete <- function(...)
 and creating a multilayer structure via the high-level `tamm_stack` function (`tamm_stack_ir` has suitable default values for typical AlAs/GaAs semi-conductors used in the near-infrared). We can straight-forwardly visualise the structure by plotting it,
 
 ```r
-dbr <- dbr_stack()
-autoplot(dbr)
-```
-
-![plot of chunk structure](sppdispersion/structure-1.png) 
-
-```r
 tamm <- tamm_stack_ir(pairs=13, dm=100)
 (p <- autoplot(tamm))
 ```
 
-![plot of chunk structure](sppdispersion/structure-2.png) 
+![plot of chunk structure](sppdispersion/structure-1.png) 
 The far-field properties (reflectance, transmittance, absorbance) can be simulated with the following function, the output in long-format being directly fed to ggplot2,
 
 ```r
